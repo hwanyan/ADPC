@@ -570,7 +570,9 @@ class ADPC:
                 if self.Labels[n] == 0:
                     self.Labels[n] = CN
                     for rn in self.RNNMatrix[n]:
-                        self.Labels[rn] = CN
+                        # Never relabel a reverse neighbor that has already been selected as a cluster center
+                        if rn not in self.ClusterCenters:
+                            self.Labels[rn] = CN
 
             # Disqualify LDPs transitively reachable from the center via close, non-outlier neighbors
             q = Queue()
@@ -600,7 +602,9 @@ class ADPC:
                         if self.Labels[n] == 0:
                             self.Labels[n] = CN
                             for rn in self.RNNMatrix[n]:
-                                self.Labels[rn] = CN
+                                # Never relabel a reverse neighbor that has already been selected as a cluster center
+                                if rn not in self.ClusterCenters:
+                                    self.Labels[rn] = CN
 
                     CN += 1
 
